@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171817"><title>Chrome Lab — 0.1.1</title><link rel="manifest" href="manifest.webmanifest"><style>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171817"><title>Chrome Lab — 0.2</title><link rel="manifest" href="manifest.webmanifest"><style>
 :root{color-scheme:dark;--bg:#181918;--panel:#222422;--line:#393b37;--muted:#a5a8a0;--accent:#d9c9a0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e9e9e5;font:15px system-ui,-apple-system,sans-serif}header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line);gap:10px}h1{font-size:20px;letter-spacing:3px;margin:0}small,.muted{color:var(--muted);font-size:12px}main{display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:calc(100vh - 70px)}.work{padding:20px;min-width:0;display:flex;flex-direction:column;gap:12px}.stage{min-height:260px;flex:1;background:#101110;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;overflow:hidden;padding:8px}.empty{text-align:center;padding:30px;color:var(--muted)}.empty strong{display:block;color:#eee;font-size:20px;margin-bottom:12px}.imagewrap{position:relative;max-width:100%;width:fit-content;line-height:0;touch-action:pan-y}.imagewrap canvas{display:block;max-width:100%;max-height:68vh;width:auto;height:auto;object-fit:contain}.imagewrap canvas+canvas{position:absolute;inset:0;width:100%;height:100%;max-height:none;clip-path:inset(0 0 0 50%)}#splitLine{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;pointer-events:none}.tag{position:absolute;top:10px;background:#111b;padding:8px;line-height:1;font-size:11px;border-radius:4px;pointer-events:none}.left{left:10px}.right{right:10px}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}button,select,.filebtn{font:inherit;border:1px solid var(--line);border-radius:6px;padding:10px 12px;color:inherit;background:#292b28;cursor:pointer}button:disabled{opacity:.45;cursor:default}button.active{border-color:var(--accent);color:var(--accent)}.primary{background:var(--accent);color:#222;border-color:var(--accent);font-weight:650}.filebtn{display:inline-block}input[type=file]{position:absolute;width:1px;height:1px;opacity:0}input[type=range]{width:100%;accent-color:var(--accent);margin:7px 0 12px}aside{background:var(--panel);border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px}h2{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:0 0 10px}.controls label{display:flex;justify-content:space-between;align-items:center;font-size:13px}output{color:var(--accent);font-variant-numeric:tabular-nums}select{width:100%}.section{border-bottom:1px solid var(--line);padding-bottom:12px}.status{min-height:20px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}#meta{overflow-wrap:anywhere}.compare{max-width:420px;flex:1;min-width:110px}.warning{font-size:12px;color:var(--muted);line-height:1.5}.drag{outline:2px dashed var(--accent)}[hidden]{display:none!important}/* On touch-sized screens only the settings pane scrolls; the preview remains visible. */
 @media (max-width:760px), (pointer:coarse) and (max-height:560px){
   html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -28,7 +28,66 @@
 }
 .open-short{display:none}@media (max-width:760px), (pointer:coarse) and (max-height:560px){.open-short{display:inline}}
 
-</style></head><body><header><div><h1>CHROME LAB</h1><small>Laboratoire photo · prototype 0.1.1</small></div><small>Traitement local</small></header><main><section class="work"><div class="bar"><label class="filebtn" for="file"><span class="open-long">＋ Ouvrir une photo</span><span class="open-short">＋ Ouvrir</span></label><input id="file" type="file" accept="image/*,.heic,.heif,.jpg,.jpeg"><button id="before" disabled>Original</button><button id="after" disabled>Retouché</button><button id="compare" class="active" disabled>Avant / après</button></div><div class="stage" id="stage"><div id="empty" class="empty"><strong>Ta photo, ton rendu.</strong>Choisis un JPEG ou une image compatible avec ton navigateur.<br>Tu peux aussi déposer un fichier ici.</div><div id="wrap" class="imagewrap" hidden><canvas id="original"></canvas><canvas id="edited"></canvas><div id="splitLine"></div><span class="tag left" id="tagLeft">ORIGINAL</span><span class="tag right" id="tagRight">RETOUCHÉ</span></div></div><div class="bar" id="compareBar" hidden><small>Avant</small><input type="range" id="split" class="compare" min="0" max="100" value="50" aria-label="Séparation avant après"><small>Après</small></div><div id="meta" class="muted"></div><div id="status" class="status" role="status" aria-live="polite"></div></section><aside><div class="section"><h2>Simulation</h2><select id="simulation" aria-label="Simulation"><option value="chrome">Classic Chrome · approximation</option><option value="none">Aucune simulation</option></select><p class="warning">Profil expérimental, non officiel Fujifilm. Pas encore calibré sur tes appareils.</p><h2>Appareil source</h2><select id="source" aria-label="Appareil source"><option value="auto">Automatique / générique</option><option value="fuji">Fujifilm X-Pro1 / X-T4</option><option value="iphone">iPhone</option></select><p class="warning" id="sourceNote">Correction source provisoire ; sans profil mesuré.</p></div><div class="controls section" id="controls"><h2>Réglages</h2></div><div class="bar"><button id="reset">Réinitialiser</button></div><div><h2>Export JPEG</h2><label for="quality" class="muted">Qualité : <output id="qualityVal">98 %</output></label><input type="range" id="quality" min="85" max="100" value="98"><button id="export" class="primary" disabled style="width:100%">Exporter en pleine résolution</button><p class="warning">Original intact. Export JPEG en sRGB, sans métadonnées EXIF/GPS dans cette version. HEIC selon le navigateur.</p></div></aside></main>
+
+.mobile-only{display:none}
+@media (max-width:760px), (pointer:coarse) and (max-height:560px){
+  header,aside,.work>.bar:first-child,#compareBar,#meta{display:none!important}
+  main{min-height:0;display:block;flex:1}
+  .work{height:100%;padding:0;gap:0;position:relative;display:flex;flex-direction:column;overflow:hidden;background:#101110;padding-bottom:env(safe-area-inset-bottom)}
+  .mobile-only{display:flex}
+  .m-top{align-items:center;gap:5px;padding:5px 8px;flex:none;min-height:45px;background:var(--bg)}
+  .m-top strong{flex:1;font-size:12px;letter-spacing:1px;text-align:center;white-space:nowrap}
+  .m-top small{font-size:10px;letter-spacing:0}
+  .m-top button,.m-top .filebtn,.m-tools button{font-size:12px;padding:7px 9px;min-height:34px}
+  .stage{flex:1;min-height:0;height:auto;max-height:none;display:flex;align-items:center;justify-content:center;position:relative;padding:0;border:0;border-radius:0;touch-action:none}
+  .stage .imagewrap{position:relative;left:auto;top:auto;width:var(--land-w,100%);height:var(--land-h,100%);max-width:100%;max-height:100%;flex:none;transform:none;touch-action:none;transform-origin:center}
+  .stage .imagewrap canvas{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+  .m-tools{flex:none;align-items:center;gap:5px;justify-content:space-between;padding:3px 8px;background:var(--bg)}
+  .m-tools .film-name{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+  .m-panel{flex:none;display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);padding:4px 10px 0;gap:3px}
+  .m-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--accent);min-height:26px}
+  .m-heading button{border:0;background:transparent;padding:4px 8px;color:var(--muted);font-size:16px;min-height:28px}
+  .m-panel input[type=range]{height:28px;margin:0;touch-action:pan-y}
+  .m-items,.m-tabs{display:flex;gap:3px;align-items:stretch}
+  .m-items{overflow-x:auto;scrollbar-width:none;min-height:32px}
+  .m-items button,.m-tabs button{flex:1;white-space:nowrap;border:0;background:transparent;border-radius:0;padding:7px 5px;font-size:11px;color:var(--muted)}
+  .m-items button.active{border-bottom:2px solid var(--accent);color:var(--accent)}
+  .m-tabs{border-top:1px solid var(--line);padding:2px 0}
+  .m-tabs button{font-size:12px;min-height:40px;padding:4px 3px}
+  .m-tabs button span{display:block;font-size:16px;line-height:18px}
+  .m-tabs button.active{color:var(--accent)}
+  .m-panel select{padding:5px 8px;font-size:16px;min-height:34px}
+  .m-menu{position:absolute;z-index:5;top:48px;right:8px;width:min(310px,calc(100% - 16px));max-height:calc(100% - 58px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;flex-direction:column;gap:10px;box-shadow:0 10px 35px #0009}
+  .m-menu select{font-size:16px}.m-menu label{font-size:12px;color:var(--muted)}
+  #status{position:absolute;z-index:3;top:48px;left:8px;right:8px;max-height:none;background:#171817e8;padding:6px 8px;border-radius:5px;text-align:center;pointer-events:none}
+  #status.quiet{display:none}
+  .work.full .m-panel{display:none}
+  #mSplit{width:100%;margin:0 0 2px;height:24px}
+}
+@media (orientation:landscape) and (pointer:coarse) and (max-height:560px){
+  .work{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,36%);grid-template-rows:auto minmax(0,1fr) auto}
+  .m-top{grid-column:1/-1;grid-row:1}
+  .stage{grid-column:1;grid-row:2;min-height:0}
+  .m-tools{grid-column:1;grid-row:3}
+  .m-panel{grid-column:2;grid-row:2/4;overflow-y:auto;justify-content:center;border-top:0;border-left:1px solid var(--line)}
+  .m-items{flex-wrap:wrap}
+  .work.full{grid-template-columns:minmax(0,1fr)}
+}
+
+</style></head><body><header><div><h1>CHROME LAB</h1><small>Laboratoire photo · prototype 0.2</small></div><small>Traitement local</small></header><main><section class="work"><input id="file" type="file" accept="image/*,.heic,.heif,.jpg,.jpeg">
+<div class="mobile-only m-top"><label for="file" class="filebtn">＋ Photo</label><strong>CHROME LAB <small>0.2</small></strong><button id="mMore" aria-label="Options">⋯</button><button id="mExport" class="primary" disabled>Exporter</button></div>
+<div class="bar"><label class="filebtn" for="file"><span class="open-long">＋ Ouvrir une photo</span><span class="open-short">＋ Ouvrir</span></label><button id="before" disabled>Original</button><button id="after" disabled>Retouché</button><button id="compare" class="active" disabled>Avant / après</button></div><div class="stage" id="stage"><div id="empty" class="empty"><strong>Ta photo, ton rendu.</strong>Choisis un JPEG ou une image compatible avec ton navigateur.<br>Tu peux aussi déposer un fichier ici.</div><div id="wrap" class="imagewrap" hidden><canvas id="original"></canvas><canvas id="edited"></canvas><div id="splitLine"></div><span class="tag left" id="tagLeft">ORIGINAL</span><span class="tag right" id="tagRight">RETOUCHÉ</span></div></div><div class="bar" id="compareBar" hidden><small>Avant</small><input type="range" id="split" class="compare" min="0" max="100" value="50" aria-label="Séparation avant après"><small>Après</small></div><div id="meta" class="muted"></div><div id="status" class="status" role="status" aria-live="polite"></div>
+<div class="mobile-only m-tools"><button id="mBefore" disabled>Original</button><button id="mCompare" disabled aria-label="Comparer avant après">A/B</button><span class="film-name" id="mFilmName">Classic Chrome</span><button id="mFull" aria-label="Agrandir la photo">⛶</button></div>
+<div class="mobile-only m-panel" id="mPanel">
+  <input id="mSplit" type="range" min="0" max="100" value="50" hidden aria-label="Séparation avant après">
+  <select id="mSimulation" aria-label="Simulation de film"><option value="chrome">Classic Chrome · approx.</option><option value="none">Aucune simulation</option></select>
+  <div class="m-heading"><span id="mSetting">Intensité</span><output id="mValue">100%</output><button id="mZero" aria-label="Réinitialiser ce réglage">↺</button></div>
+  <input id="mSlider" type="range" aria-label="Réglage actif">
+  <div class="m-items" id="mItems"></div>
+  <div class="m-tabs" id="mTabs"></div>
+</div>
+<div class="mobile-only m-menu" id="mMenu" hidden><label for="mSource">Appareil source</label><select id="mSource"><option value="auto">Automatique / générique</option><option value="fuji">Fujifilm X-Pro1 / X-T4</option><option value="iphone">iPhone</option></select><label for="mQuality">Qualité JPEG : <output id="mQualityVal">98 %</output></label><input id="mQuality" type="range" min="85" max="100" value="98"><small id="mMeta"></small><button id="mReset">Réinitialiser tous les réglages</button><button id="mClose">Fermer</button></div>
+</section><aside><div class="section"><h2>Simulation</h2><select id="simulation" aria-label="Simulation"><option value="chrome">Classic Chrome · approximation</option><option value="none">Aucune simulation</option></select><p class="warning">Profil expérimental, non officiel Fujifilm. Pas encore calibré sur tes appareils.</p><h2>Appareil source</h2><select id="source" aria-label="Appareil source"><option value="auto">Automatique / générique</option><option value="fuji">Fujifilm X-Pro1 / X-T4</option><option value="iphone">iPhone</option></select><p class="warning" id="sourceNote">Correction source provisoire ; sans profil mesuré.</p></div><div class="controls section" id="controls"><h2>Réglages</h2></div><div class="bar"><button id="reset">Réinitialiser</button></div><div><h2>Export JPEG</h2><label for="quality" class="muted">Qualité : <output id="qualityVal">98 %</output></label><input type="range" id="quality" min="85" max="100" value="98"><button id="export" class="primary" disabled style="width:100%">Exporter en pleine résolution</button><p class="warning">Original intact. Export JPEG en sRGB, sans métadonnées EXIF/GPS dans cette version. HEIC selon le navigateur.</p></div></aside></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id); const settings=[['strength','Intensité',0,100,100,1,'%'],['exposure','Exposition',-2,2,0,.1,' EV'],['contrast','Contraste',-50,50,0,1,''],['highlights','Hautes lumières',-50,50,0,1,''],['shadows','Ombres',-50,50,0,1,''],['temperature','Température',-50,50,0,1,''],['saturation','Saturation',-50,50,0,1,''],['grain','Grain',0,100,0,1,'%']];
@@ -56,5 +115,86 @@ async function identify(file){try{const v=new DataView(await file.slice(0,262144
 async function openFile(file){if(!file||exporting)return;const token=++loading;$('status').textContent='Ouverture de la photo…';let decoded;try{try{decoded=await createImageBitmap(file,{imageOrientation:'from-image',colorSpaceConversion:'default'})}catch{const url=URL.createObjectURL(file);try{decoded=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=url})}finally{URL.revokeObjectURL(url)}}const model=await identify(file);if(token!==loading){decoded.close?.();return}const w=decoded.width,h=decoded.height;const scale=Math.min(1,1400/Math.max(w,h));const pw=Math.max(1,Math.round(w*scale)),ph=Math.max(1,Math.round(h*scale));const c=$('original');c.width=pw;c.height=ph;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,pw,ph);ctx.drawImage(decoded,0,0,pw,ph);const data=ctx.getImageData(0,0,pw,ph);image?.close?.();image=decoded;filename=file.name;previewData=data;detected=/apple|iphone/i.test(model)?'iphone':/fuji|x-pro1|x-t4/i.test(model)?'fuji':'generic';$('source').value='auto';$('edited').width=pw;$('edited').height=ph;$('empty').hidden=true;$('wrap').hidden=false;for(const id of ['before','after','compare','export'])$(id).disabled=false;$('meta').textContent=`${file.name} · ${w} × ${h} px${model?' · '+model:''}`;$('sourceNote').textContent=model?'Détecté : '+model+' · correction provisoire.':'Appareil non identifié : sélection manuelle possible.';setMode(mode);fitLandscape();render();$('status').textContent='Photo prête. Le fichier original reste intact.'}catch(e){if(token===loading)$('status').textContent='Impossible de lire ce fichier. Pour un HEIC non reconnu, importe une copie JPEG.';if(decoded!==image)decoded?.close?.()}}
 $('file').onchange=e=>{openFile(e.target.files[0]);e.target.value=''};for(const event of ['dragenter','dragover'])$('stage').addEventListener(event,e=>{e.preventDefault();$('stage').classList.add('drag')});$('stage').addEventListener('dragleave',()=>$('stage').classList.remove('drag'));$('stage').addEventListener('drop',e=>{e.preventDefault();$('stage').classList.remove('drag');openFile(e.dataTransfer.files[0])});
 $('export').onclick=async()=>{if(!image||exporting)return;exporting=true;$('export').disabled=true;const source=image,p=params(),a=lut(p),w=source.width,h=source.height,quality=Number($('quality').value)/100;let c;try{$('status').textContent='Préparation de l’export…';c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(source,0,0);const strip=Math.max(1,Math.min(128,Math.floor(1500000/w)));for(let y=0;y<h;y+=strip){const hh=Math.min(strip,h-y);const d=ctx.getImageData(0,y,w,hh);ctx.putImageData(apply(d,a,p,y*w),0,y);$('status').textContent=`Export : ${Math.round((y+hh)/h*100)} %`;await new Promise(resolve=>setTimeout(resolve,0))}const blob=await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('JPEG impossible')),'image/jpeg',quality));const name=filename.replace(/\.[^.]+$/,'')+'-chrome-lab.jpg';const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);$('status').textContent='JPEG généré : '+w+' × '+h+' px. Vérifie le dossier de téléchargements.'}catch(e){$('status').textContent='Export impossible (mémoire ou taille d’image). Essaie sur ordinateur.'}finally{if(c){c.width=1;c.height=1}exporting=false;$('export').disabled=false}};
+
+/* Mobile editor: proxy the existing controls so preview/export keep the same processing. */
+(()=>{
+const mq=matchMedia('(max-width:760px), (pointer:coarse) and (max-height:560px)');
+const groups=[['Film','▣',['strength']],['Lumière','☀',['exposure','contrast','highlights','shadows']],['Couleur','◉',['temperature','saturation']],['Texture','▧',['grain']]];
+const work=document.querySelector('.work'),stage=$('stage'),wrap=$('wrap');
+let group=0,active='strength',full=false,zoom=1,tx=0,ty=0;
+function send(id,value){const el=$(id);el.value=value;el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}))}
+function sync(){
+ const def=settings.find(x=>x[0]===active),slider=$('mSlider');
+ slider.min=def[2];slider.max=def[3];slider.step=def[5];slider.value=$(active).value;slider.setAttribute('aria-label',def[1]);
+ $('mSetting').textContent=def[1];$('mValue').textContent=$(active+'Val').textContent;
+ $('mSimulation').value=$('simulation').value;$('mSimulation').hidden=group!==0;
+ $('mSource').value=$('source').value;$('mQuality').value=$('quality').value;$('mQualityVal').textContent=$('qualityVal').textContent;
+ $('mFilmName').textContent=$('simulation').value==='chrome'?'Classic Chrome':'Sans simulation';
+ $('mBefore').textContent=mode==='before'?'Retouché':'Original';
+ $('mBefore').disabled=$('before').disabled;$('mCompare').disabled=$('compare').disabled;$('mExport').disabled=$('export').disabled;
+ $('mCompare').classList.toggle('active',mode==='compare');$('mSplit').hidden=mode!=='compare';$('mSplit').value=$('split').value;
+ $('mMeta').textContent=$('meta').textContent;
+ $('status').classList.toggle('quiet',$('status').textContent.startsWith('Photo prête')||!$('status').textContent);
+ for(const b of $('mTabs').children)b.classList.toggle('active',Number(b.dataset.group)===group);
+ for(const b of $('mItems').children)b.classList.toggle('active',b.dataset.id===active);
+}
+function pick(g,id=groups[g][2][0]){
+ group=g;active=id;$('mItems').replaceChildren();
+ for(const key of groups[g][2]){const b=document.createElement('button');b.type='button';b.dataset.id=key;b.textContent=settings.find(x=>x[0]===key)[1];b.onclick=()=>pick(g,key);b.ondblclick=()=>resetOne(key);$('mItems').append(b)}
+ $('mItems').hidden=groups[g][2].length===1;sync()
+}
+function resetOne(id){send(id,settings.find(x=>x[0]===id)[4]);sync()}
+groups.forEach(([label,icon],i)=>{const b=document.createElement('button');b.type='button';b.dataset.group=i;const sp=document.createElement('span');sp.textContent=icon;sp.setAttribute('aria-hidden','true');b.append(sp,document.createTextNode(label));b.onclick=()=>pick(i);$('mTabs').append(b)});
+$('mSlider').oninput=e=>{send(active,e.target.value);sync()};
+$('mZero').onclick=()=>resetOne(active);$('mSetting').ondblclick=()=>resetOne(active);
+$('mSimulation').onchange=e=>{send('simulation',e.target.value);sync()};
+$('mSource').onchange=e=>{send('source',e.target.value);sync()};
+$('mQuality').oninput=e=>{send('quality',e.target.value);sync()};
+$('mBefore').onclick=()=>{setMode(mode==='before'?'after':'before');sync()};
+$('mCompare').onclick=()=>{setMode(mode==='compare'?'after':'compare');sync()};
+$('mSplit').oninput=e=>{send('split',e.target.value);sync()};
+$('mMore').onclick=()=>{$('mMenu').hidden=!$('mMenu').hidden;sync()};
+$('mClose').onclick=()=>{$('mMenu').hidden=true};
+$('mReset').onclick=()=>{$('reset').click();$('mMenu').hidden=true;sync()};
+$('mExport').onclick=()=>{$('export').click();sync()};
+function fitZoom(){
+ if(!mq.matches){wrap.style.transform='';return}
+ const bw=wrap.offsetWidth,bh=wrap.offsetHeight;
+ const mx=Math.max(0,(bw*zoom-stage.clientWidth)/2),my=Math.max(0,(bh*zoom-stage.clientHeight)/2);
+ tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty));
+ wrap.style.transform='translate('+tx+'px,'+ty+'px) scale('+zoom+')';
+}
+function resetZoom(){zoom=1;tx=ty=0;fitZoom()}
+function toggleFull(){full=!full;work.classList.toggle('full',full);$('mFull').textContent=full?'↙':'⛶';$('mFull').setAttribute('aria-label',full?'Afficher les réglages':'Agrandir la photo');requestAnimationFrame(()=>{fitLandscape();fitZoom()})}
+$('mFull').onclick=toggleFull;
+if('ResizeObserver'in window)new ResizeObserver(()=>{fitLandscape();fitZoom()}).observe(stage);
+mq.addEventListener?.('change',()=>{if(!mq.matches){full=false;work.classList.remove('full');resetZoom()}else{setMode('after');sync();fitLandscape();fitZoom()}});
+const fingers=new Map();let start=null,pinch=null,timer=0,holdMode=null,moved=false,hadMultiple=false;
+function stopHold(){clearTimeout(timer);if(holdMode!==null){setMode(holdMode);holdMode=null;sync()}}
+function pair(){const [a,b]=[...fingers.values()];return {d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
+stage.addEventListener('contextmenu',e=>{if(mq.matches)e.preventDefault()});
+stage.addEventListener('pointerdown',e=>{
+ if(!mq.matches||!image||e.pointerType==='mouse'&&e.button!==0)return;
+ stage.setPointerCapture?.(e.pointerId);fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(fingers.size===1){start={x:e.clientX,y:e.clientY,tx,ty};moved=false;hadMultiple=false;timer=setTimeout(()=>{if(!moved&&fingers.size===1){holdMode=mode;setMode('before');sync()}},450)}
+ else{stopHold();hadMultiple=true;moved=true;const p=pair(),r=stage.getBoundingClientRect();pinch={...p,zoom,tx,ty,cx:r.left+r.width/2,cy:r.top+r.height/2}}
+});
+stage.addEventListener('pointermove',e=>{
+ if(!fingers.has(e.pointerId))return;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(fingers.size>=2&&pinch){const p=pair(),z=Math.max(1,Math.min(4,pinch.zoom*p.d/pinch.d)),k=z/pinch.zoom;zoom=z;tx=p.x-pinch.cx-(pinch.x-pinch.cx-pinch.tx)*k;ty=p.y-pinch.cy-(pinch.y-pinch.cy-pinch.ty)*k;fitZoom();return}
+ if(!start||hadMultiple)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;
+ if(Math.hypot(dx,dy)>8){moved=true;stopHold()}
+ if(moved&&zoom>1){tx=start.tx+dx;ty=start.ty+dy;fitZoom()}
+});
+function end(e){if(!fingers.has(e.pointerId))return;const wasHold=holdMode!==null;stopHold();fingers.delete(e.pointerId);if(!fingers.size){if(e.type==='pointerup'&&!moved&&!hadMultiple&&!wasHold)toggleFull();start=pinch=null}}
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);stage.addEventListener('lostpointercapture',end);
+let lastMeta='';
+const observer=new MutationObserver(()=>{const meta=$('meta').textContent;if(meta!==lastMeta){lastMeta=meta;resetZoom()}sync()});
+for(const id of ['status','meta','sourceNote'])observer.observe($(id),{childList:true,characterData:true,subtree:true});
+for(const id of ['export','before','after','compare'])observer.observe($(id),{attributes:true,attributeFilter:['disabled','class']});
+for(const id of ['simulation','source','quality','split',...settings.map(s=>s[0])])$(id).addEventListener('input',sync);
+pick(0);sync();
+})();
+
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
