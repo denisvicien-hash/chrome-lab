@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171817"><title>Chrome Lab — 0.2</title><link rel="manifest" href="manifest.webmanifest"><style>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171817"><title>Chrome Lab — 0.2.1</title><link rel="manifest" href="manifest.webmanifest"><style>
 :root{color-scheme:dark;--bg:#181918;--panel:#222422;--line:#393b37;--muted:#a5a8a0;--accent:#d9c9a0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e9e9e5;font:15px system-ui,-apple-system,sans-serif}header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line);gap:10px}h1{font-size:20px;letter-spacing:3px;margin:0}small,.muted{color:var(--muted);font-size:12px}main{display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:calc(100vh - 70px)}.work{padding:20px;min-width:0;display:flex;flex-direction:column;gap:12px}.stage{min-height:260px;flex:1;background:#101110;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;overflow:hidden;padding:8px}.empty{text-align:center;padding:30px;color:var(--muted)}.empty strong{display:block;color:#eee;font-size:20px;margin-bottom:12px}.imagewrap{position:relative;max-width:100%;width:fit-content;line-height:0;touch-action:pan-y}.imagewrap canvas{display:block;max-width:100%;max-height:68vh;width:auto;height:auto;object-fit:contain}.imagewrap canvas+canvas{position:absolute;inset:0;width:100%;height:100%;max-height:none;clip-path:inset(0 0 0 50%)}#splitLine{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;pointer-events:none}.tag{position:absolute;top:10px;background:#111b;padding:8px;line-height:1;font-size:11px;border-radius:4px;pointer-events:none}.left{left:10px}.right{right:10px}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}button,select,.filebtn{font:inherit;border:1px solid var(--line);border-radius:6px;padding:10px 12px;color:inherit;background:#292b28;cursor:pointer}button:disabled{opacity:.45;cursor:default}button.active{border-color:var(--accent);color:var(--accent)}.primary{background:var(--accent);color:#222;border-color:var(--accent);font-weight:650}.filebtn{display:inline-block}input[type=file]{position:absolute;width:1px;height:1px;opacity:0}input[type=range]{width:100%;accent-color:var(--accent);margin:7px 0 12px}aside{background:var(--panel);border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px}h2{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:0 0 10px}.controls label{display:flex;justify-content:space-between;align-items:center;font-size:13px}output{color:var(--accent);font-variant-numeric:tabular-nums}select{width:100%}.section{border-bottom:1px solid var(--line);padding-bottom:12px}.status{min-height:20px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}#meta{overflow-wrap:anywhere}.compare{max-width:420px;flex:1;min-width:110px}.warning{font-size:12px;color:var(--muted);line-height:1.5}.drag{outline:2px dashed var(--accent)}[hidden]{display:none!important}/* On touch-sized screens only the settings pane scrolls; the preview remains visible. */
 @media (max-width:760px), (pointer:coarse) and (max-height:560px){
   html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -74,8 +74,19 @@
   .work.full{grid-template-columns:minmax(0,1fr)}
 }
 
-</style></head><body><header><div><h1>CHROME LAB</h1><small>Laboratoire photo · prototype 0.2</small></div><small>Traitement local</small></header><main><section class="work"><input id="file" type="file" accept="image/*,.heic,.heif,.jpg,.jpeg">
-<div class="mobile-only m-top"><label for="file" class="filebtn">＋ Photo</label><strong>CHROME LAB <small>0.2</small></strong><button id="mMore" aria-label="Options">⋯</button><button id="mExport" class="primary" disabled>Exporter</button></div>
+
+.export-overlay{position:fixed;inset:0;z-index:100;background:#000b;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+.export-sheet{width:min(100%,440px);max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 40px #0009}
+.export-sheet h2{color:#eee;font-size:17px;letter-spacing:0;text-transform:none;margin:0}
+.export-sheet .bar{justify-content:space-between}
+.export-sheet button{min-height:44px}
+.export-sheet p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.export-sheet progress{width:100%;accent-color:var(--accent)}
+#savePreview{width:100%;max-height:38vh;object-fit:contain;display:block;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+#saveActions{display:flex;flex-direction:column;gap:8px}
+#saveActions button{text-align:center}
+</style></head><body><header><div><h1>CHROME LAB</h1><small>Laboratoire photo · prototype 0.2.1</small></div><small>Traitement local</small></header><main><section class="work"><input id="file" type="file" accept="image/*,.heic,.heif,.jpg,.jpeg">
+<div class="mobile-only m-top"><label for="file" class="filebtn">＋ Photo</label><strong>CHROME LAB <small>0.2.1</small></strong><button id="mMore" aria-label="Options">⋯</button><button id="mExport" class="primary" disabled>Exporter</button></div>
 <div class="bar"><label class="filebtn" for="file"><span class="open-long">＋ Ouvrir une photo</span><span class="open-short">＋ Ouvrir</span></label><button id="before" disabled>Original</button><button id="after" disabled>Retouché</button><button id="compare" class="active" disabled>Avant / après</button></div><div class="stage" id="stage"><div id="empty" class="empty"><strong>Ta photo, ton rendu.</strong>Choisis un JPEG ou une image compatible avec ton navigateur.<br>Tu peux aussi déposer un fichier ici.</div><div id="wrap" class="imagewrap" hidden><canvas id="original"></canvas><canvas id="edited"></canvas><div id="splitLine"></div><span class="tag left" id="tagLeft">ORIGINAL</span><span class="tag right" id="tagRight">RETOUCHÉ</span></div></div><div class="bar" id="compareBar" hidden><small>Avant</small><input type="range" id="split" class="compare" min="0" max="100" value="50" aria-label="Séparation avant après"><small>Après</small></div><div id="meta" class="muted"></div><div id="status" class="status" role="status" aria-live="polite"></div>
 <div class="mobile-only m-tools"><button id="mBefore" disabled>Original</button><button id="mCompare" disabled aria-label="Comparer avant après">A/B</button><span class="film-name" id="mFilmName">Classic Chrome</span><button id="mFull" aria-label="Agrandir la photo">⛶</button></div>
 <div class="mobile-only m-panel" id="mPanel">
@@ -88,6 +99,21 @@
 </div>
 <div class="mobile-only m-menu" id="mMenu" hidden><label for="mSource">Appareil source</label><select id="mSource"><option value="auto">Automatique / générique</option><option value="fuji">Fujifilm X-Pro1 / X-T4</option><option value="iphone">iPhone</option></select><label for="mQuality">Qualité JPEG : <output id="mQualityVal">98 %</output></label><input id="mQuality" type="range" min="85" max="100" value="98"><small id="mMeta"></small><button id="mReset">Réinitialiser tous les réglages</button><button id="mClose">Fermer</button></div>
 </section><aside><div class="section"><h2>Simulation</h2><select id="simulation" aria-label="Simulation"><option value="chrome">Classic Chrome · approximation</option><option value="none">Aucune simulation</option></select><p class="warning">Profil expérimental, non officiel Fujifilm. Pas encore calibré sur tes appareils.</p><h2>Appareil source</h2><select id="source" aria-label="Appareil source"><option value="auto">Automatique / générique</option><option value="fuji">Fujifilm X-Pro1 / X-T4</option><option value="iphone">iPhone</option></select><p class="warning" id="sourceNote">Correction source provisoire ; sans profil mesuré.</p></div><div class="controls section" id="controls"><h2>Réglages</h2></div><div class="bar"><button id="reset">Réinitialiser</button></div><div><h2>Export JPEG</h2><label for="quality" class="muted">Qualité : <output id="qualityVal">98 %</output></label><input type="range" id="quality" min="85" max="100" value="98"><button id="export" class="primary" disabled style="width:100%">Exporter en pleine résolution</button><p class="warning">Original intact. Export JPEG en sRGB, sans métadonnées EXIF/GPS dans cette version. HEIC selon le navigateur.</p></div></aside></main>
+<div class="export-overlay" id="saveOverlay" hidden>
+<section class="export-sheet" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+<div class="bar"><h2 id="saveTitle">Exporter la photo</h2><button id="saveClose" type="button" aria-label="Fermer">✕</button></div>
+<p id="saveInfo" role="status" aria-live="polite"></p>
+<progress id="saveProgress" max="100" value="0" hidden></progress>
+<div id="saveActions" hidden>
+<button id="savePhotos" type="button" class="primary">Enregistrer dans Photos</button>
+<button id="saveShare" type="button">Partager…</button>
+<button id="saveDownload" type="button">Télécharger le JPEG</button>
+<button id="saveShow" type="button">Afficher la photo à enregistrer</button>
+<p id="saveHelp" hidden>Appuie longuement sur la photo ci-dessous, puis choisis « Enregistrer dans Photos » ou « Ajouter à Photos », si iOS propose cette action.</p>
+<img id="savePreview" alt="Photo retouchée en pleine résolution" hidden>
+</div>
+</section>
+</div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id); const settings=[['strength','Intensité',0,100,100,1,'%'],['exposure','Exposition',-2,2,0,.1,' EV'],['contrast','Contraste',-50,50,0,1,''],['highlights','Hautes lumières',-50,50,0,1,''],['shadows','Ombres',-50,50,0,1,''],['temperature','Température',-50,50,0,1,''],['saturation','Saturation',-50,50,0,1,''],['grain','Grain',0,100,0,1,'%']];
@@ -114,7 +140,55 @@ for(const m of ['before','after','compare'])$(m).onclick=()=>setMode(m);$('split
 async function identify(file){try{const v=new DataView(await file.slice(0,262144).arrayBuffer());if(v.getUint16(0)!==0xffd8)return '';let p=2;while(p+4<v.byteLength){if(v.getUint8(p)!==255)break;const m=v.getUint8(p+1),len=v.getUint16(p+2);if(m===0xda||m===0xd9||len<2)break;if(m===0xe1&&v.getUint32(p+4)===0x45786966){const t=p+10,le=v.getUint16(t)===0x4949;const u16=x=>v.getUint16(x,le),u32=x=>v.getUint32(x,le);const ifd=t+u32(t+4);let parts=[];for(let i=0;i<u16(ifd);i++){const k=ifd+2+12*i,tag=u16(k),n=u32(k+4);if((tag===271||tag===272)&&u16(k+2)===2&&n>0&&n<256){const at=n<=4?k+8:t+u32(k+8);let str='';for(let j=0;j<n-1;j++)str+=String.fromCharCode(v.getUint8(at+j));parts.push(str)}}return parts.join(' ')}p+=2+len}}catch{}return ''}
 async function openFile(file){if(!file||exporting)return;const token=++loading;$('status').textContent='Ouverture de la photo…';let decoded;try{try{decoded=await createImageBitmap(file,{imageOrientation:'from-image',colorSpaceConversion:'default'})}catch{const url=URL.createObjectURL(file);try{decoded=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=url})}finally{URL.revokeObjectURL(url)}}const model=await identify(file);if(token!==loading){decoded.close?.();return}const w=decoded.width,h=decoded.height;const scale=Math.min(1,1400/Math.max(w,h));const pw=Math.max(1,Math.round(w*scale)),ph=Math.max(1,Math.round(h*scale));const c=$('original');c.width=pw;c.height=ph;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,pw,ph);ctx.drawImage(decoded,0,0,pw,ph);const data=ctx.getImageData(0,0,pw,ph);image?.close?.();image=decoded;filename=file.name;previewData=data;detected=/apple|iphone/i.test(model)?'iphone':/fuji|x-pro1|x-t4/i.test(model)?'fuji':'generic';$('source').value='auto';$('edited').width=pw;$('edited').height=ph;$('empty').hidden=true;$('wrap').hidden=false;for(const id of ['before','after','compare','export'])$(id).disabled=false;$('meta').textContent=`${file.name} · ${w} × ${h} px${model?' · '+model:''}`;$('sourceNote').textContent=model?'Détecté : '+model+' · correction provisoire.':'Appareil non identifié : sélection manuelle possible.';setMode(mode);fitLandscape();render();$('status').textContent='Photo prête. Le fichier original reste intact.'}catch(e){if(token===loading)$('status').textContent='Impossible de lire ce fichier. Pour un HEIC non reconnu, importe une copie JPEG.';if(decoded!==image)decoded?.close?.()}}
 $('file').onchange=e=>{openFile(e.target.files[0]);e.target.value=''};for(const event of ['dragenter','dragover'])$('stage').addEventListener(event,e=>{e.preventDefault();$('stage').classList.add('drag')});$('stage').addEventListener('dragleave',()=>$('stage').classList.remove('drag'));$('stage').addEventListener('drop',e=>{e.preventDefault();$('stage').classList.remove('drag');openFile(e.dataTransfer.files[0])});
-$('export').onclick=async()=>{if(!image||exporting)return;exporting=true;$('export').disabled=true;const source=image,p=params(),a=lut(p),w=source.width,h=source.height,quality=Number($('quality').value)/100;let c;try{$('status').textContent='Préparation de l’export…';c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(source,0,0);const strip=Math.max(1,Math.min(128,Math.floor(1500000/w)));for(let y=0;y<h;y+=strip){const hh=Math.min(strip,h-y);const d=ctx.getImageData(0,y,w,hh);ctx.putImageData(apply(d,a,p,y*w),0,y);$('status').textContent=`Export : ${Math.round((y+hh)/h*100)} %`;await new Promise(resolve=>setTimeout(resolve,0))}const blob=await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('JPEG impossible')),'image/jpeg',quality));const name=filename.replace(/\.[^.]+$/,'')+'-chrome-lab.jpg';const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);$('status').textContent='JPEG généré : '+w+' × '+h+' px. Vérifie le dossier de téléchargements.'}catch(e){$('status').textContent='Export impossible (mémoire ou taille d’image). Essaie sur ordinateur.'}finally{if(c){c.width=1;c.height=1}exporting=false;$('export').disabled=false}};
+
+/* Export the same full-resolution JPEG for download or native sharing. */
+let preparedExport=null,saveURL=null,shareAttempt=0;
+function releaseExport(){if(saveURL){URL.revokeObjectURL(saveURL);saveURL=null}preparedExport=null;$('savePreview').removeAttribute('src');$('savePreview').hidden=true;$('saveHelp').hidden=true}
+function closeSave(){if(exporting)return;shareAttempt++;$('saveOverlay').hidden=true;releaseExport()}
+function canSharePhoto(){try{return !!preparedExport?.file&&typeof navigator.share==='function'&&(!navigator.canShare||navigator.canShare({files:[preparedExport.file]}))}catch{return false}}
+function downloadPhoto(blob,name){const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+function showSavePreview(){if(!preparedExport)return;if(!saveURL)saveURL=URL.createObjectURL(preparedExport.blob);$('savePreview').src=saveURL;$('savePreview').hidden=false;$('saveHelp').hidden=false;$('savePreview').scrollIntoView({block:'nearest'});}
+function sharePhoto(forPhotos){
+ if(!preparedExport)return;
+ if(!canSharePhoto()){showSavePreview();$('saveInfo').textContent='Le partage de fichiers n’est pas disponible ici. Essaie l’appui long sur la photo ou le téléchargement.';return}
+ const attempt=++shareAttempt;
+ $('saveInfo').textContent=forPhotos?'Dans le menu iOS, choisis Enregistrer l’image ou Enregistrer dans Photos, si proposé.':'Choisis une destination dans le menu de partage.';
+ try{
+  // Must run in this new direct click, not after asynchronous JPEG encoding.
+  const promise=navigator.share({files:[preparedExport.file]});
+  Promise.resolve(promise).then(()=>{if(attempt===shareAttempt&&!$('saveOverlay').hidden)$('saveInfo').textContent='Menu de partage terminé. Vérifie la destination choisie.'}).catch(e=>{if(attempt!==shareAttempt||$('saveOverlay').hidden)return;if(e.name==='AbortError'){$('saveInfo').textContent='Partage fermé. Tu peux réessayer.';return}$('saveInfo').textContent='Partage indisponible. Essaie l’appui long sur la photo ou le téléchargement.';showSavePreview()})
+ }catch(e){$('saveInfo').textContent='Partage indisponible. Essaie l’appui long sur la photo ou le téléchargement.';showSavePreview()}
+}
+$('saveClose').onclick=closeSave;
+$('savePhotos').onclick=()=>sharePhoto(true);
+$('saveShare').onclick=()=>sharePhoto(false);
+$('saveShow').onclick=showSavePreview;
+$('saveDownload').onclick=()=>{if(preparedExport){downloadPhoto(preparedExport.blob,preparedExport.name);$('saveInfo').textContent='Téléchargement demandé. Vérifie le dossier de téléchargements.'}};
+$('saveOverlay').addEventListener('click',e=>{if(e.target===$('saveOverlay'))closeSave()});
+async function exportPhoto(mobile=false){
+ if(!image||exporting)return;
+ exporting=true;$('export').disabled=true;
+ const source=image,p=params(),w=source.width,h=source.height,quality=Number($('quality').value)/100;
+ let c;
+ if(mobile){shareAttempt++;releaseExport();$('saveOverlay').hidden=false;$('saveClose').disabled=true;$('saveActions').hidden=true;$('saveProgress').hidden=false;$('saveProgress').value=0;$('saveInfo').textContent='Préparation du JPEG en pleine résolution…'}
+ try{
+  $('status').textContent='Préparation de l’export…';
+  const a=lut(p);
+  c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(source,0,0);
+  const strip=Math.max(1,Math.min(128,Math.floor(1500000/w)));
+  for(let y=0;y<h;y+=strip){const hh=Math.min(strip,h-y);const d=ctx.getImageData(0,y,w,hh);ctx.putImageData(apply(d,a,p,y*w),0,y);const progress=Math.round((y+hh)/h*100);$('status').textContent='Export : '+progress+' %';if(mobile)$('saveProgress').value=progress;await new Promise(resolve=>setTimeout(resolve,0))}
+  const blob=await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('JPEG impossible')),'image/jpeg',quality));
+  const name=filename.replace(/\.[^.]+$/,'')+'-chrome-lab.jpg';
+  if(mobile){
+   let file=null;try{file=new File([blob],name,{type:'image/jpeg'})}catch{}
+   preparedExport={blob,file,name};$('saveProgress').hidden=true;$('saveActions').hidden=false;
+   $('saveShare').hidden=!canSharePhoto();$('saveInfo').textContent=w+' × '+h+' px · JPEG '+Math.round(quality*100)+' % · '+(blob.size/1048576).toFixed(1)+' Mio. Choisis une destination.';
+   $('status').textContent='Photo prête. JPEG préparé.';
+  }else{downloadPhoto(blob,name);$('status').textContent='JPEG généré : '+w+' × '+h+' px. Vérifie le dossier de téléchargements.'}
+ }catch(e){$('status').textContent='Export impossible (mémoire ou taille d’image). Essaie sur ordinateur.';if(mobile){$('saveProgress').hidden=true;$('saveInfo').textContent=$('status').textContent}}
+ finally{if(c){c.width=1;c.height=1}exporting=false;$('export').disabled=false;$('saveClose').disabled=false}
+}
+$('export').onclick=()=>exportPhoto(false);
 
 /* Mobile editor: proxy the existing controls so preview/export keep the same processing. */
 (()=>{
@@ -156,7 +230,7 @@ $('mSplit').oninput=e=>{send('split',e.target.value);sync()};
 $('mMore').onclick=()=>{$('mMenu').hidden=!$('mMenu').hidden;sync()};
 $('mClose').onclick=()=>{$('mMenu').hidden=true};
 $('mReset').onclick=()=>{$('reset').click();$('mMenu').hidden=true;sync()};
-$('mExport').onclick=()=>{$('export').click();sync()};
+$('mExport').onclick=()=>{exportPhoto(true);sync()};
 function fitZoom(){
  if(!mq.matches){wrap.style.transform='';return}
  const bw=wrap.offsetWidth,bh=wrap.offsetHeight;
